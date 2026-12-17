@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Yaaro Ka Yaar Music Player</title>
+    <script>
+      (function () {
+        try {
+          var l = window.location;
+          sessionStorage.setItem('yky_spa_redirect', l.pathname + l.search + l.hash);
+          // Determine relative base directory up to GitHub Pages repo root or site root
+          var segments = l.pathname.split('/').filter(Boolean);
+          var isGithubIo = l.hostname.endsWith('.github.io');
+          var base = isGithubIo && segments.length > 0 ? '/' + segments[0] + '/' : '/';
+          l.replace(l.protocol + '//' + l.host + base);
+        } catch (e) {
+          window.location.replace('./');
+        }
+      })();
+    </script>
+  </head>
+  <body style="background:#060607;color:#fff;font-family:sans-serif;margin:0;display:flex;align-items:center;justify-content:center;height:100vh;">
+    <noscript>
+      <a href="./" style="color:#EA4D2E;">Return to Yaaro Ka Yaar Music Player</a>
+    </noscript>
+  </body>
+</html>

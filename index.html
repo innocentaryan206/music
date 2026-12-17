@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Yaaro Ka Yaar Music Player</title>
+    <meta name="description" content="Horizontal landscape music player with automatic local MP3 filtering, real-time header audio visualizer, and non-blocking online song search and streaming." />
+    <meta name="theme-color" content="#060607" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="YaaroKaYaar" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <meta property="og:title" content="Yaaro Ka Yaar Music Player" />
+    <meta property="og:description" content="Horizontal landscape music player with automatic local MP3 filtering, real-time header audio visualizer, and non-blocking online song search and streaming." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var redirect = sessionStorage.getItem('yky_spa_redirect');
+          if (redirect) {
+            sessionStorage.removeItem('yky_spa_redirect');
+            if (redirect && redirect !== window.location.pathname + window.location.search + window.location.hash) {
+              window.history.replaceState(null, '', redirect);
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-D7HDQ3hJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C3uFfbQO.css">
+  </head>
+  <body class="bg-[#060607] text-white antialiased selection:bg-[#EA4D2E]/30 selection:text-white">
+    <div id="root"></div>
+  </body>
+</html>

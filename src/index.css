@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #060607;
+    --bg-surface: #111114;
+    --bg-elevated: #18181c;
+    --accent-vermilion: #ea4d2e;
+    --accent-vermilion-hover: #f25e40;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --text-muted: #6b6b76;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar */
+.yky-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.yky-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.yky-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.yky-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(234, 77, 46, 0.65);
+}
+
+/* Custom range slider for seekbar and volume */
+input[type='range'].yky-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].yky-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 9999px;
+}
+
+input[type='range'].yky-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 13px;
+  width: 13px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #ea4d2e;
+  margin-top: -4px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].yky-range:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+input[type='range'].yky-range::-moz-range-thumb {
+  height: 13px;
+  width: 13px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #ea4d2e;
+}
+
+@property --yky-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes yky-border-run {
+  0% {
+    --yky-border-angle: 0deg;
+  }
+  100% {
+    --yky-border-angle: 360deg;
+  }
+}
+
+@keyframes yky-playing-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 8px rgba(255, 46, 46, 0.45),
+      0 0 18px rgba(234, 77, 46, 0.22),
+      inset 0 0 10px rgba(255, 46, 46, 0.14);
+  }
+  50% {
+    box-shadow:
+      0 0 16px rgba(255, 46, 46, 0.85),
+      0 0 30px rgba(234, 77, 46, 0.42),
+      inset 0 0 16px rgba(255, 46, 46, 0.26);
+  }
+}
+
+.yky-playing-track-border {
+  border: 2.5px solid transparent;
+  background-image:
+    linear-gradient(rgba(255, 46, 46, 0.13), rgba(255, 46, 46, 0.13)),
+    linear-gradient(#121216, #121216),
+    conic-gradient(
+      from var(--yky-border-angle),
+      #dc2626 0deg,
+      #ff2e2e 100deg,
+      #ff6b52 150deg,
+      #ffd5ce 172deg,
+      #ff2e2e 198deg,
+      #dc2626 290deg,
+      #ff2e2e 360deg
+    );
+  background-origin: padding-box, padding-box, border-box;
+  background-clip: padding-box, padding-box, border-box;
+  animation:
+    yky-border-run 2.4s linear infinite,
+    yky-playing-pulse 1.7s ease-in-out infinite;
+}
+
+/* Horizontal Two-Column Dashboard Layout (always active in landscape orientation across all viewports) */
+.yky-app-shell {
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  overflow-y: auto;
+}
+
+.yky-console-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.yky-console-left {
+  min-height: 340px;
+}
+
+.yky-console-right {
+  min-height: 360px;
+}
+
+@media (min-width: 768px), (orientation: landscape) {
+  .yky-app-shell {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .yky-header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .yky-console-main {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: column;
+  }
+
+  .yky-console-left {
+    grid-column: span 5 / span 5;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .yky-console-right {
+    grid-column: span 7 / span 7;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .yky-player-deck {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .yky-player-info-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .yky-transport-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .yky-queue-toolbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1280px) {
+  .yky-queue-toolbar {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .yky-console-main {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+}
+
+/* Compact mobile landscape adjustments so two-column controls fit cleanly on short viewports */
+@media (orientation: landscape) and (max-height: 540px) {
+  .yky-header {
+    height: 3.25rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .yky-console-main {
+    padding: 0.625rem;
+    gap: 0.625rem;
+  }
+
+  .yky-player-deck {
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .yky-player-art {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .yky-lyrics-box {
+    min-height: 56px;
+  }
+
+  .yky-transport-row {
+    gap: 0.375rem;
+    padding-top: 0.25rem;
+  }
+
+  .yky-transport-btn {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .yky-play-btn {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .yky-volume-slider {
+    width: 3.25rem;
+  }
+
+  .yky-queue-toolbar {
+    padding: 0.5rem 0.625rem;
+    gap: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+

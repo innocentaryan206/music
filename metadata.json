@@ -1,0 +1,6 @@
+{
+  "name": "Yaaro Ka Yaar Music Player",
+  "description": "Horizontal landscape music player with automatic local MP3 filtering, real-time header audio visualizer, and non-blocking online song search and streaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

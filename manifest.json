@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Yaaro Ka Yaar Music Player",
+  "short_name": "YaaroKaYaar",
+  "description": "Horizontal landscape music player with automatic local MP3 filtering, real-time header audio visualizer, and non-blocking online song search and streaming.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#060607",
+  "background_color": "#060607",
+  "icons": [
+    {
+      "src": "./pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
